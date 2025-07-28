@@ -25,4 +25,4 @@ The requirements can also be found in the requirements.txt file, which is used t
 3. Navigate to http://localhost:8000 in your browser.
 
 **Configuration Files**
-There is a config.py file, which contains the configurations for the model, which include the model directory, chroma_db directory, embedding model, chunking method and LLM model. 
+There is a config.py file, which contains the configurations for the model, which include the model directory, chroma_db directory, embedding model, chunking method and LLM model. The configurations can be edited, depending on the user's preferences and circumstances.
