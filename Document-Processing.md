@@ -20,7 +20,7 @@ A fully connected undirected graph is constructed:
 4. PageRank Scoring
 The PageRank algorithm is applied to the graph to estimate the relative importance of each sentence in the overall text structure, emphasizing central and well-connected sentences.
 5. Seeded Chunk Expansion
-* Sentences are sorted by PageRank scores. Starting with the highest-ranked sentences:
+Sentences are sorted by PageRank scores. Starting with the highest-ranked sentences:
 * Each seed sentence becomes the center of a new chunk.
 * The algorithm expands left and right, adding adjacent sentences that are semantically similar (cosine similarity above an expansion threshold, e.g., 0.5).
 * Each sentence is assigned to only one chunk to avoid duplication.
@@ -69,7 +69,7 @@ The algorithm iterates through the paragraphs pairwise:
 * model_name: Sentence transformer model used for paragraph embedding
 * threshold: Cosine similarity threshold to trigger chunk boundary
 
-## Dynamic Bottom-to-Top Chunking\
+## Dynamic Bottom-to-Top Chunking
 **Overview**
 This chunking algorithm begins with each sentence as its own chunk and recursively merges adjacent chunks when their semantic similarity exceeds a specified threshold. The process continues until no further merges are possible, yielding coherent, context-rich chunks.
 
