@@ -1,3 +1,13 @@
+# API Reference
+
+This document provides detailed information about all available API endpoints for the application. Each endpoint includes its HTTP method and path, a brief summary of its purpose, required parameters, request and response formats, status codes, and example payloads.
+
+Use this reference to understand how to interact programmatically with the service for tasks such as user chat interactions, document ingestion, searching, debugging, and administrative functions.
+
+Endpoints are grouped logically by their functionality (e.g., Chat, Debug, Admin) to help you quickly locate the API calls relevant to your use case.
+
+For authentication, error handling, and additional usage notes, please refer to the corresponding sections or contact the API maintainer.
+
 ---
 
 ### `GET /`
@@ -41,7 +51,7 @@ This endpoint does **not** require any query, path, or form parameters.
 |--------|---------------------|--------|
 | 200 OK | Successful Response | any    |
 
-####Example 200 Response
+#### Example 200 Response
 ```json
 [
    {
