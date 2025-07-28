@@ -128,7 +128,7 @@ Each chunk is stored as a 3-tuple, which consists of the following information:
 * Page number
 * Source documents
 
-## Embedding and Storing Method
+# Embedding and Storing Method
 The embedding and storing component prepares raw text files (PDF or TXT) for retrieval-augmented generation (RAG) by parsing, chunking, embedding, and storing them into a vector database (ChromaDB). The processed chunks are indexed with metadata (e.g., page number, source file, tags) for fast similarity search during query time.
 
 **Algorithm to Embed a File**
