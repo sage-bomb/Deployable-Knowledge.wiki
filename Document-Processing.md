@@ -4,7 +4,7 @@
 
 # Chunking Algorithms
 ## Graph-Pagerank
-**Overview**
+**Overview**<br>
 The algorithm uses the PageRank algorithm on a sentence similarity graph to identify key "seed" sentences, which are then expanded left and right to form contextually meaningful chunks.
 
 **Step-by-Step Description**
@@ -36,7 +36,7 @@ Each chunk is reconstructed by concatenating the selected sentences. Metadata su
 * expansion_threshold: Minimum similarity required to expand a chunk in either direction
 
 ## Chunk by Sentences
-**Overview**
+**Overview**<br>
 This algorithm segments input text into contiguous chunks of sentences, ensuring that each chunk does not exceed a specified character limit. It preserves sentence boundaries and maintains simple metadata for each chunk.
 
 **Step-by-Step Description**
@@ -51,7 +51,7 @@ Iterate through each sentence and accumulate them into a running current chunk:
 * max_chars: Maximum number of characters allowed per chunk
 
 ## Chunk By Paragraph
-**Overview**
+**Overview**<br>
 This algorithm segments text into multi-paragraph chunks based on semantic similarity between adjacent paragraphs. It aims to preserve topical coherence by detecting semantic gaps in the flow of ideas, ensuring that each chunk forms a conceptually unified block of text.
 
 **Step-by-Step Description**
@@ -70,7 +70,7 @@ The algorithm iterates through the paragraphs pairwise:
 * threshold: Cosine similarity threshold to trigger chunk boundary
 
 ## Dynamic Bottom-to-Top Chunking
-**Overview**
+**Overview**<br>
 This chunking algorithm begins with each sentence as its own chunk and recursively merges adjacent chunks when their semantic similarity exceeds a specified threshold. The process continues until no further merges are possible, yielding coherent, context-rich chunks.
 
 **Step-by-Step Description**
@@ -93,7 +93,7 @@ This results in an adaptive number of chunks, with lengths determined by semanti
 * model: Sentence transformer model used for embedding chunks
 
 ## Semantic-Recursive Chunking
-**Overview**
+**Overview**<br>
 This chunking method combines semantic cohesion and recursive splitting to produce well-balanced and topically consistent chunks of text. It starts by merging semantically similar sentences and recursively splits those that are either too large or too thematically diverse.
 
 **Step-by-Step Description**
@@ -122,7 +122,7 @@ To assess cohesion, the mean embedding of each half is computed and compared usi
 * recursive_similarity_threshold: Threshold for determining if a chunk should be split in recursion
 * max_token: Approximate token limit for each chunk
 
-**Metadata Tracked**
+**Metadata Tracked**<br>
 Each chunk is stored as a 3-tuple, which consists of the following information:
 * Text chunk
 * Page number
@@ -166,13 +166,13 @@ Cleaned chunks are passed to the DBManager.add_segments() method with:
 * positions: character index ranges (if available).
 * page: page numbers for hyperlinking or display.
 
-**Batch Embedding**
+**Batch Embedding**<br>
 Embeds all supported documents in a directory. Optional arguments include:
 * clear_collection: wipes ChromaDB before re-embedding.
 * filter_chunks: applies the same filtering as in embed_file.
 Unsupported file types are skipped with warnings.
 
-**Output**
+**Output**<br>
 The resulting ChromaDB collection contains embedded chunk vectors enriched with:
 * Chunk text
 * Page numbers
