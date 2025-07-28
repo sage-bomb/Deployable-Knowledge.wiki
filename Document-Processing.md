@@ -122,10 +122,65 @@ To assess cohesion, the mean embedding of each half is computed and compared usi
 * recursive_similarity_threshold: Threshold for determining if a chunk should be split in recursion
 * max_token: Approximate token limit for each chunk
 
-# Metadata Tracked
+**Metadata Tracked**
 Each chunk is stored as a 3-tuple, which consists of the following information:
 * Text chunk
 * Page number
 * Source documents
+
+## Embedding and Storing Method
+The embedding and storing component prepares raw text files (PDF or TXT) for retrieval-augmented generation (RAG) by parsing, chunking, embedding, and storing them into a vector database (ChromaDB). The processed chunks are indexed with metadata (e.g., page number, source file, tags) for fast similarity search during query time.
+
+**Algorithm to Embed a File**
+1. Input
+* file_path (Path): Path to a PDF or plain-text file.
+* chunking_method (str): One of several supported chunking strategies.
+* source_name (str): Optional label for identifying the source in metadata.
+* tags (List[str]): Optional list of tags for retrieval filtering.
+* filter_chunks (bool): Whether to apply cleaning filters to remove noisy or irrelevant chunks.
+
+2. Parsing
+* PDF: Parsed using parse_pdf() which returns a list of page-level dictionaries: {"page": n, "text": ...}.
+* TXT: Wrapped into a single dictionary: {"page 1": 1, "text": ...}.
+
+3. Chunking
+Each page is processed independently. The chunk_text() dispatcher selects a chunking algorithm based on chunking_method.
+
+4. Chunk-Level Metadata Augmentation
+Each chunk is annotated with:
+* page: page number it was extracted from.
+* char_range: (optional) tuple of character indices, if available from chunker.
+
+5. Optional Chunk Filtering
+Applied only if filter_chunks=True. The following heuristics remove low-quality or noisy chunks:
+* All-Caps Detection: Headers or footers are filtered out if ≥80% of characters are uppercase.
+* Repeated Pattern Check: Chunks with repeated substrings (e.g., ..., ---, ___) are removed.
+* Minimum Length: Chunks with fewer than 5 words are discarded.
+
+6. Embedding and Storage
+Cleaned chunks are passed to the DBManager.add_segments() method with:
+* segments: list of raw chunk texts.
+* strategy_name: the chunking method used (for auditing).
+* source: document name or user-defined label.
+* tags: list of custom tags for filtering/grouping in Chroma.
+* positions: character index ranges (if available).
+* page: page numbers for hyperlinking or display.
+
+**Batch Embedding**
+Embeds all supported documents in a directory. Optional arguments include:
+* clear_collection: wipes ChromaDB before re-embedding.
+* filter_chunks: applies the same filtering as in embed_file.
+Unsupported file types are skipped with warnings.
+
+**Output**
+The resulting ChromaDB collection contains embedded chunk vectors enriched with:
+* Chunk text
+* Page numbers
+* Character ranges (if supported)
+* Chunking method metadata
+* Document source and user tags
+This structured data allows precise and efficient retrieval of document content relevant to user queries in the downstream RAG system.
+
+
 
 
