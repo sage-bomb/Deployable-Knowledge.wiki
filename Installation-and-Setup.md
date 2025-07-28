@@ -20,7 +20,7 @@ The requirements can also be found in the requirements.txt file, which is used t
 > pip install -r requirements.txt
 2. Start the FastAPI server:
 > make run
-> > Ensure ollama is running and accessible.
+> > Ensure ollama is running and accessible.<br>
 (Optional) Set the OLLAMA_MODEL environment variable if you want to use a different chat model than the default mistral:7b.
 3. Navigate to http://localhost:8000 in your browser.
 
